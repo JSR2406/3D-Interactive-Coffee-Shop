@@ -1,0 +1,98 @@
+:root {
+  --gold: #c9a84c;
+  --dark: #0d0a07;
+  --cream: #f5e6d3;
+  --accent: #f0d080;
+  --glass: rgba(13, 8, 3, 0.75);
+  font-family: 'Playfair Display', serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--dark);
+  color: var(--cream);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+.app-container {
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--dark);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeOut 0.5s ease-out 2s forwards;
+}
+
+.loading-logo {
+  text-align: center;
+}
+
+.loading-icon {
+  font-size: 3rem;
+}
+
+.loading-bar {
+  width: 200px;
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  margin-top: 20px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.loading-progress {
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+  animation: progressLoad 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes progressLoad {
+  to { width: 100%; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; pointer-events: none; visibility: hidden; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 3px;
+}
