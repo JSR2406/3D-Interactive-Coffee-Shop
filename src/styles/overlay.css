@@ -151,3 +151,12 @@
 @media (max-width: 600px) {
   .menu-overlay { width: 100vw; }
 }
+
+.menu-overlay { background: #160e08; height: 100dvh; padding: 28px 22px; overscroll-behavior: contain; }
+.overlay-header { margin-bottom: 20px; gap: 12px; }
+.overlay-header h2 { font-size: clamp(1.5rem, 5vw, 2.2rem); }
+.item-details p, .tag { opacity: 1; }
+.add-to-cart:disabled { opacity: .7; cursor: default; }
+.item-card { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .item-card { opacity: 1; transform: none; animation: none; } }
+@media (max-width: 600px) { .item-card { padding: 16px; } .item-footer { gap: 8px; flex-wrap: wrap; } }

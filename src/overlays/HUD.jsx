@@ -1,35 +1,21 @@
 import '../styles/hud.css';
 
-export const HUD = ({ cartCount }) => {
-  return (
-    <nav className="hud-container">
-      <div className="hud-logo">
-        <h1>NOIR & BREW</h1>
-        <p>Specialty Coffee &middot; Artisan Pastries</p>
-      </div>
-      
-      <div className="hud-hint">
-        <p>&larr; Drag to explore &middot; Click objects to discover &rarr;</p>
-      </div>
-
-      <div className="hud-cart">
-        <div className="cart-icon-wrapper">
-          <svg 
-            viewBox="0 0 24 24" 
-            fill="none" 
-            stroke="currentColor" 
-            strokeWidth="2" 
-            strokeLinecap="round" 
-            strokeLinejoin="round" 
-            className="cart-icon"
-          >
-            <circle cx="9" cy="21" r="1" />
-            <circle cx="20" cy="21" r="1" />
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-          </svg>
-          {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
-        </div>
-      </div>
+export const HUD = ({ cartCount, resetCount, mode, openMenu, prefersStatic, toggleStatic, canToggle, menuOpen }) => (
+  <header className="hud-container" inert={menuOpen ? "" : undefined}>
+    <div className="hud-logo">
+      <h1>NOIR &amp; BREW</h1>
+      <p>Specialty Coffee · Artisan Pastries</p>
+      <p className="demo-label">Visual demo · No real ordering or payment</p>
+    </div>
+    <nav className="hud-controls" aria-label="Explore sample menu">
+      <button type="button" className="hud-button" id="coffee-menu-button" onClick={() => openMenu("espresso")}>Coffee</button>
+      <button type="button" className="hud-button" id="pastry-menu-button" onClick={() => openMenu("pastry")}>Pastries</button>
+      {canToggle && <button type="button" className="hud-button" onClick={toggleStatic}>{prefersStatic ? "Enable 3D" : "Static view"}</button>}
     </nav>
-  );
-};
+    {mode === "interactive" && <p className="hud-hint">Drag to explore, or use the menu buttons.</p>}
+    <div className="hud-cart">
+      <span role="status" aria-live="polite">Demo selections: {cartCount}{cartCount === 99 ? " (limit)" : ""}</span>
+      <button type="button" className="hud-button" disabled={!cartCount} onClick={resetCount}>Clear</button>
+    </div>
+  </header>
+);

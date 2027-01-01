@@ -1,14 +1,12 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { useFrame } from "@react-three/fiber";
-import { useGLTF, MeshWobbleMaterial } from "@react-three/drei";
 import { SCENE_CONFIG } from "../data/sceneConfig";
 
 export const EspressoMachine = ({ onFocus }) => {
   const meshRef = useRef();
   const [hovered, setHovered] = useState(false);
 
-  // Fallback if no model
-  // const { scene } = useGLTF('/models/espresso_machine.glb', true) || {};
+  useEffect(() => () => { document.body.style.cursor = ''; }, []);
 
   useFrame((state) => {
     const time = state.clock.getElapsedTime();

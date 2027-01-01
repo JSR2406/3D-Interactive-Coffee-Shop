@@ -1,11 +1,11 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { useFrame } from "@react-three/fiber";
-import { MeshWobbleMaterial } from "@react-three/drei";
 import { SCENE_CONFIG } from "../data/sceneConfig";
 
 export const PastryDisplay = ({ onFocus }) => {
   const meshRef = useRef();
   const [hovered, setHovered] = useState(false);
+  useEffect(() => () => { document.body.style.cursor = ''; }, []);
 
   useFrame((state) => {
     const time = state.clock.getElapsedTime();

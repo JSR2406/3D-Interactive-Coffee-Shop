@@ -1,5 +1,5 @@
-import { Suspense } from "react";
-import { Canvas } from "@react-three/fiber";
+import { Suspense, useEffect } from "react";
+import { Canvas, useThree } from "@react-three/fiber";
 import { PresentationControls, ContactShadows } from "@react-three/drei";
 import * as THREE from "three";
 import { Lighting } from "./Lighting";
@@ -8,8 +8,19 @@ import { EspressoMachine } from "./EspressoMachine";
 import { PastryDisplay } from "./PastryDisplay";
 import { CameraRig } from "./CameraRig";
 import { SCENE_CONFIG } from "../data/sceneConfig";
+import { renderBudget } from "../scenePolicy";
 
-export const Scene = ({ activeMenu, setActiveMenu }) => {
+function ContextGuard({ onFailure }) {
+  const canvas = useThree(state => state.gl.domElement);
+  useEffect(() => {
+    const lost = event => { event.preventDefault(); onFailure(); };
+    canvas.addEventListener("webglcontextlost", lost);
+    return () => canvas.removeEventListener("webglcontextlost", lost);
+  }, [canvas, onFailure]);
+  return null;
+}
+
+export const Scene = ({ activeMenu, setActiveMenu, visible, onFailure }) => {
   const handleFocus = (config, type) => {
     setActiveMenu(type);
   };
@@ -17,14 +28,17 @@ export const Scene = ({ activeMenu, setActiveMenu }) => {
   return (
     <Canvas
       shadows
+      dpr={renderBudget.dpr}
+      frameloop={visible ? 'always' : 'never'}
       camera={SCENE_CONFIG.defaultCamera}
       gl={{
         antialias: true,
         toneMapping: THREE.ACESFilmicToneMapping,
         toneMappingExposure: 1.2,
       }}
-      className="scene-canvas"
+      className="scene-canvas" aria-hidden="true"
     >
+      <ContextGuard onFailure={onFailure} />
       <color attach="background" args={["#0d0a07"]} />
       <fog attach="fog" args={["#1a0e05", 8, 20]} />
 
@@ -55,7 +69,8 @@ export const Scene = ({ activeMenu, setActiveMenu }) => {
               scale={10} 
               blur={2} 
               far={10} 
-              resolution={256} 
+              resolution={renderBudget.contactShadow}
+              frames={1} 
               color="#000000" 
             />
           </group>
