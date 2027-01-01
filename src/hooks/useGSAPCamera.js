@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useEffect, useCallback } from "react";
 import gsap from "gsap";
 import * as THREE from "three";
 import { SCENE_CONFIG } from "../data/sceneConfig";
@@ -7,7 +7,8 @@ export const useGSAPCamera = (camera) => {
   const timeline = useRef(null);
   const lookAtTarget = useRef(new THREE.Vector3(0, 0, 0));
 
-  const flyTo = (target) => {
+  useEffect(() => () => timeline.current?.kill(), []);
+  const flyTo = useCallback((target) => {
     if (!camera) return;
     if (timeline.current) timeline.current.kill();
 
@@ -43,11 +44,11 @@ export const useGSAPCamera = (camera) => {
         onUpdate: () => camera.updateProjectionMatrix(),
       }, "<");
     }
-  };
+  }, [camera]);
 
-  const resetCamera = () => {
+  const resetCamera = useCallback(() => {
     flyTo(SCENE_CONFIG.resetView);
-  };
+  }, [flyTo]);
 
   return { flyTo, resetCamera };
 };
